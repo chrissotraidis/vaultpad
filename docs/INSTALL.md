@@ -8,79 +8,17 @@ VaultPad is an iPadOS developer preview. The downloadable IPA is unsigned and re
 
 ## Download the unsigned IPA
 
-Download `VaultPad-0.1.0-preview.3-unsigned.ipa` and its checksum from the [v0.1.0-preview.3 release](https://github.com/chrissotraidis/vaultpad/releases/tag/v0.1.0-preview.3). Verify the download, then install it with a signing/sideloading tool that uses your Apple account:
+Download `VaultPad-<version>-unsigned.ipa` and its checksum from the [latest release](https://github.com/chrissotraidis/vaultpad/releases), currently [0.1.1 Preview 4](https://github.com/chrissotraidis/vaultpad/releases/tag/v0.1.1-preview.4). Verify the download, then install it with a signing/sideloading tool that uses your Apple account:
 
 ```bash
-shasum -a 256 -c VaultPad-0.1.0-preview.3-unsigned.ipa.sha256
+shasum -a 256 -c VaultPad-0.1.1-preview.4-unsigned.ipa.sha256
 ```
 
 VaultPad does not supply credentials, certificates, provisioning profiles, or a signing service.
 
 ## Build from source
 
-Building VaultPad requires macOS, Xcode, CMake 3.25 or newer, Git, and an Apple account.
-
-## Prepare the checkout
-
-```bash
-git clone --recursive https://github.com/chrissotraidis/vaultpad.git
-cd vaultpad
-./scripts/setup.sh
-```
-
-The first configure may download the engine's pinned open-source dependencies.
-
-## iPad Simulator
-
-List available iPad Simulators and copy the UDID you want to use:
-
-```bash
-xcrun simctl list devices available
-```
-
-Build the app, then install it on the selected Simulator:
-
-```bash
-./scripts/build-simulator.sh Release
-./scripts/install-simulator.sh YOUR-SIMULATOR-UDID
-```
-
-First launch presents VaultPad's importer. Choose the folder containing `master.dat` and `critter.dat`; `patch000.dat` and a `data` folder are imported when present. Import happens locally inside the Simulator container.
-
-## Unsigned device artifact
-
-Create an unsigned arm64 app and IPA:
-
-```bash
-./scripts/package-release.sh 0.1.1-preview.4 Release
-```
-
-The output is `out/release/VaultPad-0.1.1-preview.4-unsigned.ipa` with a sibling SHA-256 file. Verify it before use:
-
-```bash
-cd out/release
-shasum -a 256 -c VaultPad-0.1.1-preview.4-unsigned.ipa.sha256
-```
-
-The IPA is intentionally unsigned. Install it with a signing/sideloading tool that uses your Apple account, or sign and run the generated device project in Xcode. VaultPad does not supply credentials, certificates, or provisioning profiles.
-
-## Sign from Xcode
-
-Add your Apple development team to the ignored `ios/Config/Signing.xcconfig`:
-
-```xcconfig
-DEVELOPMENT_TEAM = YOURTEAMID
-CODE_SIGN_STYLE = Automatic
-```
-
-Build and open the generated device project:
-
-```bash
-./scripts/build-device.sh Debug
-open out/build/engine-ios-device/fallout2-ce.xcodeproj
-```
-
-In Xcode, select the `fallout2-ce` target, enable automatic signing, choose your Development Team under Signing & Capabilities, select an attached iPad, and Run. If your account cannot use `com.chrissotraidis.vaultpad`, choose a unique bundle identifier for your private build in `ios/Config/VaultPad.xcconfig`.
+Building VaultPad requires macOS, Xcode, CMake 3.25 or newer, Git, and an Apple account. The Simulator, unsigned device artifact, and Xcode signing steps are in [BUILDING.md](BUILDING.md).
 
 ## Game data and saves
 

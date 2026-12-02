@@ -5,12 +5,14 @@ VaultPad is an iPadOS developer preview with an unsigned IPA available from GitH
 ## For players and testers
 
 - [Install VaultPad](INSTALL.md)
+- [What VaultPad adds](FEATURES.md)
 - [Touch controls](CONTROLS.md)
 - [Frequently asked questions](FAQ.md)
 - [Mod compatibility](MODS.md)
 
 ## For contributors
 
+- [Build instructions](BUILDING.md)
 - [Development workflow](DEVELOPMENT.md)
 - [Testing and acceptance](TESTING.md)
 
